@@ -27,9 +27,13 @@ jobs:
       - name: Build APK
         run: |
           chmod +x gradlew
-          ./gradlew :TMessagesProj_AppStandalone:assembleAfatDebug
+          ./gradlew :TMessagesProj_AppStandalone:assembleAfatDebu 
+       - name: Find APK
+        run: |
+          echo "Searching for APK files..."
+          find . -type f -name "*.apk" -print
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Contgram-APK
-          path: TMessagesProj/build/outputs/apk/**/*.apk
+          path: '**/*.apk'
